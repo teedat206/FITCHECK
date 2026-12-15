@@ -18,5 +18,11 @@ data class WorkoutEntity(
     val description: String,
     val steps: String,
     val isCompleted: Boolean = false,
-    val isBookmarked: Boolean = false
+    val isBookmarked: Boolean = false,
+    val muscleGroupsJson: String? = null,
+    val warmupJson: String? = null,
+    val structuredExercisesJson: String? = null,
+    val cooldownJson: String? = null,
+    val safetyNotes: String? = null,
+    val hasDetail: Boolean = false
 )

@@ -213,15 +213,13 @@ class SearchActivity : AppCompatActivity() {
                         addView(contentLayout)
 
                         setOnClickListener {
-                            AlertDialog.Builder(this@SearchActivity)
-                                .setTitle(meal.name)
-                                .setMessage("Năng lượng: ${meal.calories} kcal\nThời gian chuẩn bị: ${meal.prepTimeMinutes} phút\nMục tiêu: ${meal.goal}\nMô tả: ${meal.description}\nThành phần: ${meal.ingredients}")
-                                .setPositiveButton(if (meal.isBookmarked) "Bỏ lưu món" else "Lưu món ăn") { _, _ ->
-                                    mealViewModel.toggleBookmark(meal)
-                                    Toast.makeText(this@SearchActivity, "Đã cập nhật trạng thái lưu món", Toast.LENGTH_SHORT).show()
-                                }
-                                .setNegativeButton("Đóng", null)
-                                .show()
+                            com.example.fitcheck.ui.detail.DetailBottomSheetDialogs.showMealDetail(
+                                this@SearchActivity,
+                                meal
+                            ) { updatedMeal ->
+                                mealViewModel.toggleBookmark(updatedMeal)
+                                Toast.makeText(this@SearchActivity, "Đã cập nhật trạng thái lưu món", Toast.LENGTH_SHORT).show()
+                            }
                         }
                     }
                     layoutResultsContainer?.addView(card)

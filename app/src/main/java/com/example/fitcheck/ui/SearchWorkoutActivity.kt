@@ -208,15 +208,13 @@ class SearchWorkoutActivity : AppCompatActivity() {
                         addView(contentLayout)
 
                         setOnClickListener {
-                            AlertDialog.Builder(this@SearchWorkoutActivity)
-                                .setTitle(workout.name)
-                                .setMessage("Thời lượng: ${workout.durationMinutes} phút\nCường độ: ${workout.intensity}\nDụng cụ: $equipStr\nCalo tiêu hao: ${workout.caloriesBurned} kcal\nMô tả: ${workout.description}\nHướng dẫn: ${workout.steps}")
-                                .setPositiveButton(if (workout.isCompleted) "Bỏ hoàn thành" else "Đánh dấu hoàn thành") { _, _ ->
-                                    workoutViewModel.toggleCompleted(workout)
-                                    Toast.makeText(this@SearchWorkoutActivity, "Đã cập nhật trạng thái bài tập", Toast.LENGTH_SHORT).show()
-                                }
-                                .setNegativeButton("Đóng", null)
-                                .show()
+                            com.example.fitcheck.ui.detail.DetailBottomSheetDialogs.showWorkoutDetail(
+                                this@SearchWorkoutActivity,
+                                workout
+                            ) { updatedWorkout ->
+                                workoutViewModel.toggleCompleted(updatedWorkout)
+                                Toast.makeText(this@SearchWorkoutActivity, "Đã cập nhật trạng thái bài tập", Toast.LENGTH_SHORT).show()
+                            }
                         }
                     }
                     layoutResultsContainer?.addView(card)
