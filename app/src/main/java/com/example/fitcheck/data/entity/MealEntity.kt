@@ -18,5 +18,10 @@ data class MealEntity(
     val description: String,
     val ingredients: String,
     val imageResName: String? = null,
-    val isBookmarked: Boolean = false
+    val isBookmarked: Boolean = false,
+    val servings: Int = 1,
+    val structuredIngredientsJson: String? = null,
+    val recipeStepsJson: String? = null,
+    val tips: String? = null,
+    val hasDetail: Boolean = false
 )

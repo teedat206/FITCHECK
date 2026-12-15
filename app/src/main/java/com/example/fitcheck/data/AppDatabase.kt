@@ -15,7 +15,7 @@ import com.example.fitcheck.data.entity.*
 @Database(
     entities = [WeightRecord::class, UserEntity::class, BodyProfileEntity::class,
         MealEntity::class, WorkoutEntity::class, ReminderEntity::class],
-    version = 4,
+    version = 5,
     exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {

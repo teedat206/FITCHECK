@@ -65,11 +65,10 @@ class SuggestActivity : AppCompatActivity() {
         val rowSnack = findViewById<View>(R.id.rowSnack)
 
         fun showMealDialog(meal: MealEntity) {
-            AlertDialog.Builder(this)
-                .setTitle(meal.name)
-                .setMessage("Loại bữa: ${meal.mealType}\nNăng lượng: ${meal.calories} kcal\nThời gian: ${meal.prepTimeMinutes} phút\nMô tả: ${meal.description}\nThành phần: ${meal.ingredients}")
-                .setPositiveButton("Đóng", null)
-                .show()
+            com.example.fitcheck.ui.detail.DetailBottomSheetDialogs.showMealDetail(this, meal) { updatedMeal ->
+                mealViewModel.toggleBookmark(updatedMeal)
+                Toast.makeText(this, "Đã cập nhật trạng thái lưu món", Toast.LENGTH_SHORT).show()
+            }
         }
 
         fun updateRowMeal(row: View?, meal: MealEntity) {
