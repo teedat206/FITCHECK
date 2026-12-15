@@ -42,9 +42,37 @@ abstract class AppDatabase : RoomDatabase() {
                             super.onOpen(db)
                             CoroutineScope(Dispatchers.IO).launch {
                                 try {
-                                    INSTANCE?.let {
-                                        it.mealDao().insertAll(SeedData.meals())
-                                        it.workoutDao().insertAll(SeedData.workouts())
+                                    INSTANCE?.let { appDb ->
+                                        val meals = SeedData.meals()
+                                        appDb.mealDao().insertAll(meals)
+                                        for (meal in meals) {
+                                            if (meal.hasDetail) {
+                                                appDb.mealDao().updateMealDetails(
+                                                    name = meal.name,
+                                                    servings = meal.servings,
+                                                    structuredIngredientsJson = meal.structuredIngredientsJson,
+                                                    recipeStepsJson = meal.recipeStepsJson,
+                                                    tips = meal.tips,
+                                                    hasDetail = true
+                                                )
+                                            }
+                                        }
+
+                                        val workouts = SeedData.workouts()
+                                        appDb.workoutDao().insertAll(workouts)
+                                        for (workout in workouts) {
+                                            if (workout.hasDetail) {
+                                                appDb.workoutDao().updateWorkoutDetails(
+                                                    name = workout.name,
+                                                    muscleGroupsJson = workout.muscleGroupsJson,
+                                                    warmupJson = workout.warmupJson,
+                                                    structuredExercisesJson = workout.structuredExercisesJson,
+                                                    cooldownJson = workout.cooldownJson,
+                                                    safetyNotes = workout.safetyNotes,
+                                                    hasDetail = true
+                                                )
+                                            }
+                                        }
                                     }
                                 } catch (e: Exception) {
                                     Log.e(TAG, "Lỗi khi nạp dữ liệu seed: ${e.localizedMessage}", e)

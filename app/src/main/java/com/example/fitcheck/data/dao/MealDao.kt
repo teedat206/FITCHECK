@@ -37,6 +37,24 @@ interface MealDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertAll(list: List<MealEntity>)
 
+    @Query("""
+        UPDATE meals
+        SET servings = :servings,
+            structuredIngredientsJson = :structuredIngredientsJson,
+            recipeStepsJson = :recipeStepsJson,
+            tips = :tips,
+            hasDetail = :hasDetail
+        WHERE name = :name
+    """)
+    suspend fun updateMealDetails(
+        name: String,
+        servings: Int,
+        structuredIngredientsJson: String?,
+        recipeStepsJson: String?,
+        tips: String?,
+        hasDetail: Boolean
+    )
+
     @Query("SELECT COUNT(*) FROM meals")
     suspend fun count(): Int
 }

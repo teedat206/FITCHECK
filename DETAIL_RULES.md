@@ -1,0 +1,7 @@
+- Mục tiêu: 138/138 món và 60/60 bài có hasDetail=true. Tiến độ ở DETAIL_PROGRESS.md.
+- Lưu dữ liệu ở assets/seed/*.json (mỗi đợt 1 file), không nhồi vào Kotlin.
+- Món: nguyên liệu đủ gia vị, calo = quantity/100 x IngredientCalorieTable (thiếu thì thêm vào bảng); 4-7 bước riêng, mỗi bước ≥60 ký tự, có lửa/thời gian/dấu hiệu chín; tổng calo/khẩu phần ±10% kcal món; mẹo riêng.
+- Bài: nhóm cơ đúng, startingPosition/bước(≥3, mỗi bước ≥40 ký tự)/nhịp thở/lỗi thường gặp/bản dễ-khó/safetyNotes riêng; khởi động+chính+thả lỏng = thời lượng bài; calo hợp lý theo kcal/phút thực tế.
+- CẤM: template, chia đều calo, sửa test, bật hasDetail=true khi chưa qua test.
+- Test fail thì sửa DỮ LIỆU. Mục mơ hồ ghi NEEDS_REVIEW.md.
+- Mỗi đợt: viết, chạy test, cập nhật PROGRESS, làm tiếp ngay, không báo cáo dài.

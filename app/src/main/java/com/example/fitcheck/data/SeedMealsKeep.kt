@@ -51,16 +51,16 @@ object SeedMealsKeep {
         return listOf(
             // ---- 12 Sáng ----
             createMeal("Phở bò tái truyền thống", "Sáng", 400, 25, "Cung cấp đủ năng lượng và đạm cho buổi sáng năng động.", "Bánh phở 150g, thịt bò tái 90g, nước dùng xương, hành lá"),
-            createMeal("Bánh mì pate chả lụa", "Sáng", 380, 10, "Bữa sáng nhanh gọn, hương vị đậm đà quen thuộc.", "Bánh mì 1 ổ, pate 20g, chả lụa 50g, dưa leo"),
-            createMeal("Hủ tiếu Nam Vang khô", "Sáng", 420, 20, "Sự kết hợp đa dạng mang lại bữa sáng tròn vị.", "Hủ tiếu 100g, thịt băm, tôm luộc, trứng cút"),
-            createMeal("Bún bò Huế chay giò nấm", "Sáng", 380, 20, "Bún bò Huế thơm nức mùi sả ớt thanh đạm.", "Bún 120g, chả chay nấm 80g, nước dùng sả"),
-            createMeal("Bánh cuốn nóng thịt bằm mộc nhĩ", "Sáng", 360, 15, "Bánh cuốn nóng tráng mỏng mềm mượt.", "Bánh cuốn 150g, thịt heo băm 60g, mộc nhĩ, nước mắm"),
-            createMeal("Xôi gấc xé gà nạc", "Sáng", 410, 20, "Xôi gấc đỏ tươi giàu lycopene kết hợp gà xé.", "Xôi gấc 120g, thịt gà xé 70g, dưa leo"),
-            createMeal("Hủ tiếu mọc sườn non", "Sáng", 400, 20, "Tô hủ tiếu sườn ngọt thanh năng lượng vừa dồi dào.", "Hủ tiếu 100g, sườn non 80g, mọc nạc 40g"),
+            createMeal("Bánh mì pate chả lụa", "Sáng", 380, 10, "Bữa sáng nhanh gọn, hương vị đậm đà quen thuộc.", "Bánh mì 100g, pate 12g, chả lụa 60g, dưa leo"),
+            createMeal("Hủ tiếu Nam Vang khô", "Sáng", 420, 20, "Sự kết hợp đa dạng mang lại bữa sáng tròn vị.", "Hủ tiếu 180g, thịt băm 80g, tôm luộc 60g, trứng cút 30g"),
+            createMeal("Bún bò Huế chay giò nấm", "Sáng", 380, 20, "Bún bò Huế thơm nức mùi sả ớt thanh đạm.", "Bún tươi 180g, chả chay nấm 50g, đậu hũ 120g, nước dùng sả"),
+            createMeal("Bánh cuốn nóng thịt bằm mộc nhĩ", "Sáng", 360, 15, "Bánh cuốn nóng tráng mỏng mềm mượt.", "Bánh cuốn 160g, thịt heo bằm 60g, mộc nhĩ, nước mắm"),
+            createMeal("Xôi gấc xé gà nạc", "Sáng", 410, 20, "Xôi gấc đỏ tươi giàu lycopene kết hợp gà xé.", "Xôi gấc 180g, thịt gà xé 70g, dưa leo"),
+            createMeal("Hủ tiếu mọc sườn non", "Sáng", 400, 20, "Tô hủ tiếu sườn ngọt thanh năng lượng vừa dồi dào.", "Hủ tiếu 180g, sườn non 80g, mọc nạc 40g"),
             createMeal("Bánh mì ốp la xúc xích nạc", "Sáng", 390, 10, "Bánh mì giòn rụm với trứng kẹp nóng hổi.", "Bánh mì 1 ổ, trứng gà 1 quả, xúc xích nạc 1 cây"),
-            createMeal("Cháo lòng heo dồi sụn vừa", "Sáng", 420, 25, "Tô cháo ấm áp đậm đà hương vị truyền thống.", "Gạo 50g, tim gan lòng heo 80g, hành gừng"),
-            createMeal("Miến lươn giòn Nghệ An", "Sáng", 370, 20, "Miến lươn thơm ngon đặc sản xứ Nghệ.", "Miến 80g, lươn chiên giòn 60g, rau nổ, răm"),
-            createMeal("Bánh mì chả cá Nha Trang", "Sáng", 380, 10, "Chả cá hấp chiên dai thơm kẹp bánh mì giòn.", "Bánh mì 1 ổ, chả cá chiên 80g, dưa chua, ngò"),
+            createMeal("Cháo lòng heo dồi sụn vừa", "Sáng", 420, 25, "Tô cháo ấm áp đậm đà hương vị truyền thống.", "Cơm tấm 150g, tim gan lòng heo 150g, hành gừng"),
+            createMeal("Miến lươn giòn Nghệ An", "Sáng", 370, 20, "Miến lươn thơm ngon đặc sản xứ Nghệ.", "Miến 180g, lươn chiên giòn 170g, rau nổ, răm"),
+            createMeal("Bánh mì chả cá Nha Trang", "Sáng", 380, 10, "Chả cá hấp chiên dai thơm kẹp bánh mì giòn.", "Bánh mì 100g, chả cá chiên 80g, dưa chua, ngò"),
             createMeal("Phở gà ta nước trong", "Sáng", 390, 20, "Phở gà ta nước dùng thanh ngọt dịu nhẹ.", "Bánh phở 120g, thịt gà ta xé 80g, lá chanh, hành"),
 
             // ---- 12 Trưa ----

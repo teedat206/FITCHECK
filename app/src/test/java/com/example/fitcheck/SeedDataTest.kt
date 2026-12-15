@@ -253,4 +253,14 @@ class SeedDataTest {
         val workouts = SeedData.workouts()
         assertEquals("Tổng số bài tập phải là 60 bài", 60, workouts.size)
     }
+
+    @Test
+    fun testAllMealsAndWorkoutsHaveHasDetailTrue() {
+        val pending = SeedData.meals().filter { !it.hasDetail }
+        assertTrue("Món chưa có detail: ${pending.map { it.name }}", pending.isEmpty())
+
+        val workouts = SeedData.workouts()
+        val detailedWorkoutsCount = workouts.count { it.hasDetail }
+        assertEquals("Tất cả 60 bài tập phải có hasDetail = true", 60, detailedWorkoutsCount)
+    }
 }

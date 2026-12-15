@@ -36,6 +36,26 @@ interface WorkoutDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertAll(list: List<WorkoutEntity>)
 
+    @Query("""
+        UPDATE workouts
+        SET muscleGroupsJson = :muscleGroupsJson,
+            warmupJson = :warmupJson,
+            structuredExercisesJson = :structuredExercisesJson,
+            cooldownJson = :cooldownJson,
+            safetyNotes = :safetyNotes,
+            hasDetail = :hasDetail
+        WHERE name = :name
+    """)
+    suspend fun updateWorkoutDetails(
+        name: String,
+        muscleGroupsJson: String?,
+        warmupJson: String?,
+        structuredExercisesJson: String?,
+        cooldownJson: String?,
+        safetyNotes: String?,
+        hasDetail: Boolean
+    )
+
     @Query("SELECT COUNT(*) FROM workouts")
     suspend fun count(): Int
 }
